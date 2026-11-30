@@ -75,7 +75,7 @@ function VideoModalShell({
 }) {
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(false)
-  const [showMobileInfo, setShowMobileInfo] = useState(false)
+  const [showMobileInfo, setShowMobileInfo] = useState(true)
   const [countdownRemaining, setCountdownRemaining] = useState<number | null>(null)
   const [isAutoAdvanceDisabled, setIsAutoAdvanceDisabled] = useState(false)
 
@@ -207,7 +207,11 @@ function VideoModalShell({
           <X className="size-5" aria-hidden="true" />
         </button>
 
-        <div className="relative mx-auto flex h-[55vh] w-full shrink-0 aspect-[9/16] items-center justify-center overflow-hidden bg-black md:mx-0 md:h-full md:w-auto">
+        <div
+          className={`relative mx-auto flex w-full shrink-0 aspect-[9/16] items-center justify-center overflow-hidden bg-black md:mx-0 md:h-full md:w-auto ${
+            showMobileInfo ? 'h-[55vh]' : 'h-full'
+          }`}
+        >
           {videoSrc ? (
             <video
               ref={videoRef}
