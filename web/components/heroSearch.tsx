@@ -130,11 +130,6 @@ export function HeroSearch({
 
   useEffect(() => {
     if (media.length < 2) return
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reducedMotion.matches) {
-      sectionRef.current?.style.setProperty('--slide-progress', '100%')
-      return
-    }
     elapsedRef.current = 0
     sectionRef.current?.style.setProperty('--slide-progress', '0%')
     let frame: number
