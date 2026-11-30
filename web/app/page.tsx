@@ -18,7 +18,7 @@ import { WhatsAppWidget } from '../components/whatsappWidget'
 import { JsonLd } from '../components/jsonLd'
 import { eyebrow, heading, previewBanner, textLink, wrap } from '../lib/classes'
 import { catalogPictures, picture, reelPictures } from '../lib/image'
-import {orderLifestyleItems} from '../lib/lifestyleOrder'
+import {isCondominiumType, orderLifestyleItems} from '../lib/lifestyleOrder'
 import { cardAreaOf, cardAttributesOf, locationOf, propertyPrice, whatsappLink } from '../lib/model'
 import { getCondominiums, getHome, getExploreProperties, getOpeningProperties, getReels, getSiteSettings, isPreview } from '../lib/sanity'
 import { homeDescription, homeStructuredData, homeTitle, pageMetadata } from '../lib/seo'
@@ -60,7 +60,7 @@ export default async function Home() {
   })
   const heroPropertyTypes = Array.from(
     new Set([
-      ...(data.propertyTypes || []).map(({name}) => name).filter((name) => name && name.trim().toLowerCase() !== 'condomínio'),
+      ...(data.propertyTypes || []).map(({name}) => name).filter((name) => name && !isCondominiumType(name)),
       ...data.catalog.map(({propertyType}) => propertyType).filter(Boolean),
     ]),
   ).sort((a, b) => a.localeCompare(b, 'pt-BR'))
@@ -76,11 +76,12 @@ export default async function Home() {
   const lifestyleMap = new Map<string, LifestyleItem>()
   for (const entry of data.propertyTypes || []) {
     if (!entry.name || !entry.image?.asset) continue
-    const type = entry.name.trim().toLowerCase() === 'condomínio' ? 'Condomínio' : entry.name.trim()
+    const isCondo = isCondominiumType(entry.name)
+    const type = isCondo ? 'Condomínios' : entry.name.trim()
     lifestyleMap.set(type, {
       type,
       count: 0,
-      image: picture(entry.image, type === 'Condomínio' ? 1.15 : 3 / 4, type === 'Condomínio' ? 1200 : 900),
+      image: picture(entry.image, isCondo ? 1.15 : 3 / 4, isCondo ? 1200 : 900),
     })
   }
   for (const item of data.catalog) {
@@ -102,10 +103,18 @@ export default async function Home() {
     }
   }
   if (condominiums.length) {
-    lifestyleMap.set('Condomínio', {
-      type: 'Condomínio',
+    lifestyleMap.set('Condomínios', {
+      type: 'Condomínios',
       count: condominiums.reduce((total, condo) => total + condo.propertyCount, 0),
-      image: picture(typePhotos.get('condomínio') ?? typePhotos.get('condomínios') ?? condominiums[0].cover, 1.15, 1200),
+      image: picture(
+        typePhotos.get('condomínios') ??
+          typePhotos.get('condomínio') ??
+          typePhotos.get('condominios') ??
+          typePhotos.get('condominio') ??
+          condominiums[0].cover,
+        1.15,
+        1200,
+      ),
     })
   }
   const lifestyle = orderLifestyleItems([...lifestyleMap.values()], data.propertyTypeOrder)

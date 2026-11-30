@@ -1,6 +1,8 @@
 const keyOf = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLocaleLowerCase('pt-BR')
 const isCondominiumKey = (key: string) => key === 'condominio' || key === 'condominios'
 
+export const isCondominiumType = (value: string) => isCondominiumKey(keyOf(value))
+
 export function orderLifestyleItems<T extends {type: string; count: number}>(items: T[], order: (string | null)[] = []): T[] {
   const ranks = new Map<string, number>()
   for (const name of order) {

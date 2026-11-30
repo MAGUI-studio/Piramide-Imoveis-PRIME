@@ -47,7 +47,7 @@ export const getCatalogSeo = cache(async (preview: boolean) => {
 export type CatalogOptions = {types: string[]; locations: {city: {id: string; name: string} | null; neighborhood: {id: string; name: string}}[]}
 export const getCatalogOptions = cache(async (preview: boolean): Promise<CatalogOptions> => {
   return await read<CatalogOptions>(`{
-    "types": *[_type == "propertyTypeOption" && defined(name) && lower(name) != "condomínio"].name,
+    "types": *[_type == "propertyTypeOption" && defined(name) && !(lower(name) in ["condomínio", "condomínios", "condominio", "condominios"])].name,
     "locations": *[_type == "neighborhood" && defined(name)]{"neighborhood": {"id": _id, name}, "city": city->{"id": _id, name}}
   }`, {}, preview) || {types: [], locations: []}
 })
