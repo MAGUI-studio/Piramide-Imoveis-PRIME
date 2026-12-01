@@ -56,7 +56,7 @@ SANITY_PROJECT_ID=fc83c82x
 SANITY_DATASET=production
 SANITY_API_READ_TOKEN=<TOKEN_DE_LEITURA_DO_PROJETO_PESSOAL>
 NEXT_PUBLIC_SITE_URL=https://prime.magui.studio
-NEXT_PUBLIC_GA_ID=<ID_GA4_SE_FOR_USAR>
+NEXT_PUBLIC_GTM_ID=<ID_GTM_SE_FOR_USAR>
 ```
 
 O domínio `prime.magui.studio` foi adicionado pelo responsável à Vercel. Após mudar variáveis, foi feito redeploy. O token de leitura precisa permitir os rascunhos para a prévia editorial; em dataset privado, também é necessário para as consultas do servidor.
@@ -140,7 +140,7 @@ Prioridade das imagens em Open Graph e Twitter:
 
 O PNG original foi preservado em `web/public/utils/SEO/og-image.png`. O JPEG tem 1200 × 630 pixels. Ao alterar a arte, atualizar também o JPEG. Imagens sociais do Sanity são solicitadas em JPEG, com 1200 × 630.
 
-O Google Analytics é ativado por `NEXT_PUBLIC_GA_ID=G-...`, definido no build. Na revisão local, passou a carregar somente após o aceite de cookies, inclusive salvo de visitas anteriores; não carrega no modo de prévia editorial. Manter o aviso de cookies preenchido no Sanity para que novos visitantes possam aceitar. Conferir navegação entre páginas no DebugView/Tempo real e a medição otimizada de mudanças de página no fluxo GA4.
+O Google Tag Manager usa `NEXT_PUBLIC_GTM_ID=GTM-WPBCJ6S`. Configure em `web/.env.local` no desenvolvimento e nas variáveis do projeto web na Vercel, com redeploy após alterações. O contêiner só carrega após o aceite no aviso de cookies, incluindo aceites salvos em visitas anteriores, e não carrega na prévia editorial. No GTM, configure a tag do Google com o ID de medição GA4 (`G-...`), disparo em todas as páginas e publique o contêiner. Mantenha a medição otimizada de mudanças de página habilitada no fluxo GA4 para acompanhar a navegação sem recarga. Valide com o Tag Assistant e o Tempo real do Analytics após aceitar os cookies. Não há iframe `noscript`, pois o consentimento depende de JavaScript. `NEXT_PUBLIC_GA_ID` continua disponível como alternativa direta, usada somente quando não há um ID GTM válido; com GTM configurado, o site não injeta GA4 diretamente para evitar duplicação.
 
 **Indexação:** o código bloqueia páginas em modo editorial e deploys `VERCEL_ENV=preview`, mas o projeto pessoal publicado como `Production` não recebe bloqueio automático por ser homologação. Ainda falta definir/aplicar a estratégia de `noindex` para homologação. Não bloquear produção ao copiar futuras configurações de homologação. `robots.txt` bloqueia `/api/`, não o site inteiro.
 
@@ -234,7 +234,7 @@ SANITY_PROJECT_ID=<PROJECT_ID_DO_CLIENTE>
 SANITY_DATASET=production
 SANITY_API_READ_TOKEN=<NOVO_TOKEN_DO_SANITY_DO_CLIENTE>
 NEXT_PUBLIC_SITE_URL=https://<DOMINIO_DEFINITIVO>
-NEXT_PUBLIC_GA_ID=<ID_GA4_DO_CLIENTE>
+NEXT_PUBLIC_GTM_ID=GTM-WPBCJ6S
 ```
 
 Não copiar o token pessoal. `SANITY_API_READ_TOKEN` é exclusivo do servidor: nunca usar prefixos `NEXT_PUBLIC_` ou `SANITY_STUDIO_` nele. Variáveis públicas e `SANITY_STUDIO_*` entram nos bundles; não colocar segredos nelas. Os `.env.local` já estão ignorados no Git.
