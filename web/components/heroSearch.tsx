@@ -282,12 +282,6 @@ export function HeroSearch({
           })}
         </div>
 
-        {/* Cinematic dark gradient overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(8,8,8,0.85)_0%,rgba(8,8,8,0.42)_45%,rgba(8,8,8,0.32)_75%,rgba(8,8,8,0.55)_100%)] sm:bg-[linear-gradient(to_top,rgba(8,8,8,0.9)_0%,rgba(8,8,8,0.64)_45%,rgba(8,8,8,0.56)_75%,rgba(8,8,8,0.72)_100%)]"
-        />
-
         {/* Centered content + desktop floating glass inputs */}
         <div className="relative z-20 mx-auto flex w-full max-w-[84rem] flex-col items-center text-center">
           {titleText && (
